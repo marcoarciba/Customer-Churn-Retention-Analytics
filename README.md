@@ -4,13 +4,13 @@
 
 ---
 
-## Executive Summary
+# Executive Summary
 
 Customer churn is one of the most significant revenue risks faced by subscription-based businesses. Acquiring new customers is often substantially more expensive than retaining existing ones, making early churn identification a critical business capability.
 
-This project developed a predictive analytics framework designed to identify customers at risk of cancellation while generating actionable business insights that support targeted retention strategies.
+This project develops a predictive analytics framework capable of identifying customers at risk of cancellation while generating actionable business insights that support targeted retention strategies.
 
-Using machine learning, customer segmentation, and exploratory analytics, the solution transforms customer data into retention-focused business decisions. Beyond prediction, the project seeks to understand *why* customers churn and what actions could help reduce customer attrition.
+Using machine learning, customer analytics, segmentation, and exploratory analysis, the solution transforms customer data into retention-focused business decisions. Beyond prediction, the project seeks to understand why customers churn and what actions organizations can take to reduce customer attrition.
 
 ---
 
@@ -20,8 +20,8 @@ Telecommunication companies face ongoing customer attrition that directly impact
 
 - Revenue generation
 - Customer Lifetime Value (CLV)
-- Marketing efficiency
 - Customer acquisition costs
+- Marketing efficiency
 - Long-term customer growth
 
 The challenge is not only identifying customers who are likely to churn, but also understanding:
@@ -60,8 +60,8 @@ The solution combines:
 
 ## Exploratory Analytics
 
-- Churn distribution analysis
 - Customer behavior analysis
+- Churn distribution analysis
 - Segment exploration
 - Risk factor identification
 
@@ -83,7 +83,29 @@ Several machine learning models were evaluated:
 - Random Forest
 - XGBoost
 
-The objective was to compare predictive performance while maintaining enough transparency to support business decision-making.
+The objective was to compare predictive performance while maintaining transparency and business interpretability.
+
+---
+
+# Exploratory Insights
+
+## Churn Distribution
+
+![Churn Distribution](images/churn_distribution.png)
+
+The initial analysis confirmed the presence of a meaningful proportion of customers abandoning the service, supporting the need for retention-focused predictive solutions.
+
+## Churn by Contract Type
+
+![Contract Analysis](images/churn_by_contract_type.png)
+
+Customers with month-to-month contracts exhibit considerably higher churn risk than customers with annual or two-year agreements.
+
+## Churn by Payment Method
+
+![Payment Analysis](images/churn_by_payment_method.png)
+
+Customers using Electronic Check payment methods display higher cancellation rates relative to other payment groups.
 
 ---
 
@@ -99,20 +121,28 @@ The analysis focused on identifying variables associated with customer churn and
 
 EDA was conducted to:
 
-- Explore churn distribution
-- Detect high-risk customer groups
-- Identify predictive variables
-- Understand relationships between customer behavior and churn
+- Explore churn distribution.
+- Detect high-risk customer groups.
+- Identify predictive variables.
+- Understand relationships between customer behavior and churn.
 
 ## Feature Engineering
 
 Additional transformations were performed to improve model performance and represent customer behavior more effectively.
 
-## Model Development
+## Feature Selection Experiment
+
+An exploratory feature-selection exercise was conducted using Logistic Regression coefficients.
+
+Although dimensionality reduction simplified the model, predictive performance decreased compared to the full feature set. Therefore, all available variables were retained in the final solution.
+
+---
+
+# Model Development
 
 Three supervised learning algorithms were trained and evaluated:
 
-### Logistic Regression
+## Logistic Regression
 
 Selected as the final model due to its combination of:
 
@@ -121,21 +151,19 @@ Selected as the final model due to its combination of:
 - Ease of deployment
 - Business transparency
 
-### Random Forest
+## Random Forest
 
 Used to evaluate nonlinear relationships and variable importance.
 
-### XGBoost
+## XGBoost
 
-Included as a high-performance gradient boosting benchmark.
+Used as a high-performance gradient boosting benchmark.
 
 ---
 
 # Model Evaluation
 
-## Logistic Regression
-
-The selected Logistic Regression model achieved:
+## Logistic Regression Performance
 
 | Metric | Value |
 |----------|-----------:|
@@ -145,22 +173,29 @@ The selected Logistic Regression model achieved:
 | F1 Score | 60.91% |
 | ROC-AUC | 0.836 |
 
-### Why Logistic Regression?
+### ROC Curve
 
-Although Random Forest and XGBoost were evaluated, Logistic Regression produced the strongest balance between predictive capability and interpretability.
+![ROC Curve](images/roc_curve.png)
 
-For retention use cases, understanding *why customers are likely to churn* is often as important as identifying *which customers are at risk*. Logistic Regression provided both strong predictive performance and explainable insights for business stakeholders.
+The selected model achieved a ROC-AUC score of 0.836, demonstrating strong discriminatory capability between customers likely to churn and those likely to remain.
 
 ---
 
-# Key Findings
-## Key Churn Drivers
+# Model Selection
 
-The selected Logistic Regression model identified several variables strongly associated with customer churn and retention behavior.
+Although Random Forest and XGBoost were evaluated, Logistic Regression achieved the strongest balance between predictive performance and interpretability.
+
+For customer-retention scenarios, understanding why customers are likely to churn is often as important as predicting that they will churn.
+
+Logistic Regression provided both strong predictive capability and transparent business insights, making it the preferred model for this scenario.
+
+---
+
+# Key Churn Drivers
 
 ![Feature Importance](images/feature_importance.png)
 
-The analysis revealed that month-to-month contracts, short customer tenure, and electronic check payment methods were among the strongest churn indicators, while long-term contracts, technical support, and security-related services were associated with stronger retention.
+The model identified several variables strongly associated with customer churn and retention behavior.
 
 ## High-Risk Segments
 
@@ -169,6 +204,7 @@ The strongest churn indicators were:
 - New customers with short tenure.
 - Customers on month-to-month contracts.
 - Customers using Electronic Check payment methods.
+- Fiber optic customers under specific contractual conditions.
 
 ## Lower-Risk Segments
 
@@ -181,7 +217,9 @@ Customers showing stronger retention patterns included:
 
 ---
 
-# Recommended Business Actions
+# Business Recommendations
+
+The following recommendations were derived from the exploratory analysis, customer segmentation process, and predictive modeling results.
 
 ## 1. New Customer Retention Program
 
@@ -192,9 +230,9 @@ Customer churn is significantly higher during the initial stages of the customer
 ### Recommended Actions
 
 - Structured onboarding processes.
-- Early customer engagement initiatives.
+- Proactive engagement campaigns.
+- Early customer success interactions.
 - Retention incentives during the first months.
-- Proactive customer success interactions.
 
 ---
 
@@ -208,7 +246,7 @@ Month-to-month contracts exhibit significantly higher churn risk.
 
 - Incentivize annual and multi-year agreements.
 - Offer loyalty benefits tied to contract duration.
-- Design retention campaigns targeting short-term contracts.
+- Develop retention campaigns targeting short-term contracts.
 
 ---
 
@@ -221,7 +259,7 @@ Electronic Check customers show elevated churn rates.
 ### Recommended Actions
 
 - Encourage migration toward automatic payment methods.
-- Improve payment experience and communication.
+- Improve billing communication.
 - Target at-risk payment groups with proactive outreach.
 
 ---
@@ -240,18 +278,34 @@ Online Security and Technical Support services appear strongly associated with c
 
 ---
 
-# Business Impact
+# Business Application Framework
+
+The analytical workflow can be operationalized as:
+
+1. Score customers weekly.
+2. Identify high-risk segments.
+3. Prioritize retention campaigns.
+4. Monitor intervention outcomes.
+5. Continuously retrain and improve the model.
+
+This framework enables organizations to focus retention resources where the expected business impact is highest.
+
+---
+
+# Potential Business Impact
 
 If deployed operationally, the framework could support:
 
 - Earlier identification of customers at risk of churn.
-- Better allocation of customer retention budgets.
+- Better allocation of customer retention resources.
 - Improved campaign targeting.
 - Increased Customer Lifetime Value.
 - Reduced customer acquisition costs through improved retention performance.
-- More efficient use of customer success resources.
+- Greater d retention budgets.
 
-Rather than applying retention efforts uniformly across the customer base, organizations can focus resources on those customers with the highest probability of cancellation and greatest business value.
+Rather than applying retention efforts uniformly across the customer base, the framework enables organizations to focus attention on customers with the highest probability of cancellation and greatest potential business value.
+
+The solution can also be integrated into CRM workflows to support proactive outreach programs, personalized retention campaigns, and long-term customer engagement strategies.
 
 ---
 
@@ -308,9 +362,10 @@ Potential future enhancements include:
 - Retention recommendation engine.
 - Explainable AI modules.
 - Real-time churn monitoring.
-- Automated scoring pipelines.
+- Automated churn scoring pipelines.
 - MLOps deployment.
-- Retention campaign impact evaluation through experimentation.
+- Automated model retraining.
+- Retention campaign impact measurement through experimentation.
 
 ---
 
