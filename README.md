@@ -154,6 +154,13 @@ For retention use cases, understanding *why customers are likely to churn* is of
 ---
 
 # Key Findings
+## Key Churn Drivers
+
+The selected Logistic Regression model identified several variables strongly associated with customer churn and retention behavior.
+
+![Feature Importance](images/feature_importance.png)
+
+The analysis revealed that month-to-month contracts, short customer tenure, and electronic check payment methods were among the strongest churn indicators, while long-term contracts, technical support, and security-related services were associated with stronger retention.
 
 ## High-Risk Segments
 
